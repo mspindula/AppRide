@@ -1,0 +1,1253 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+
+/* =========================================================
+   VARIÁVEIS
+   ========================================================= */
+
+:root {
+    --roxo: #7c3aed;
+    --roxo-claro: #9333ea;
+    --roxo-escuro: #5b21b6;
+
+    --fundo: #09090b;
+    --fundo-card: #14161d;
+
+    --texto: #f5f5f5;
+    --texto-secundario: #a1a1aa;
+
+    --borda: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+
+    color: var(--texto);
+
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(124, 58, 237, 0.20),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(91, 33, 182, 0.10),
+            transparent 35%
+        ),
+        #09090b;
+}
+
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--roxo),
+            var(--roxo-claro)
+        );
+
+    color: white;
+
+    font-size: 21px;
+
+    box-shadow:
+        0 6px 20px rgba(124, 58, 237, 0.35);
+}
+
+.brand-title {
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.brand-subtitle {
+    color: var(--texto-secundario);
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+
+/* =========================================================
+   BOTÃO FECHAR / VOLTAR
+   ========================================================= */
+
+.close-button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    color: #a1a1aa;
+
+    border: 1px solid var(--borda);
+
+    background: rgba(255, 255, 255, 0.03);
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.close-button:hover {
+    color: white;
+
+    border-color:
+        rgba(124, 58, 237, 0.5);
+
+    background:
+        rgba(124, 58, 237, 0.12);
+}
+
+
+/* =========================================================
+   SPEEDOMETER
+   ========================================================= */
+
+.ride-container {
+    width: 100%;
+    max-width: 680px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 0 20px 25px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* HEADER */
+
+.ride-navbar {
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid var(--borda);
+}
+
+
+/* =========================================================
+   STATUS GPS
+   ========================================================= */
+
+.gps-status {
+    width: fit-content;
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 20px auto 12px;
+
+    padding: 7px 12px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(34, 197, 94, 0.08);
+
+    border:
+        1px solid rgba(34, 197, 94, 0.18);
+
+    color: #86efac;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.gps-indicator {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow:
+        0 0 10px rgba(34, 197, 94, 0.8);
+}
+
+
+/* =========================================================
+   CARD DA VELOCIDADE
+   ========================================================= */
+
+.speed-card {
+    position: relative;
+
+    overflow: hidden;
+
+    min-height: 390px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 8px;
+
+    border-radius: 24px;
+
+    border:
+        1px solid rgba(124, 58, 237, 0.22);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(124, 58, 237, 0.18),
+            transparent 58%
+        ),
+        linear-gradient(
+            145deg,
+            #15171f,
+            #0d0f14
+        );
+
+    box-shadow:
+        inset 0 0 60px
+        rgba(124, 58, 237, 0.04),
+
+        0 20px 50px
+        rgba(0, 0, 0, 0.45);
+}
+
+
+/* =========================================================
+   VELOCIDADE
+   ========================================================= */
+
+.speed-label {
+    position: relative;
+    z-index: 2;
+
+    color: #a1a1aa;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+.speed-number {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 15px;
+
+    line-height: 0.9;
+}
+
+#speed {
+    color: white;
+
+    font-size: clamp(
+        110px,
+        23vw,
+        170px
+    );
+
+    font-weight: 700;
+
+    letter-spacing: -8px;
+
+    text-shadow:
+        0 0 25px
+        rgba(124, 58, 237, 0.45),
+
+        0 0 70px
+        rgba(124, 58, 237, 0.15);
+}
+
+.speed-unit {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 18px;
+
+    color: #a78bfa;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   EFEITO DECORATIVO
+   ========================================================= */
+
+.speed-decoration {
+    position: absolute;
+
+    width: 270px;
+    height: 270px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid
+        rgba(124, 58, 237, 0.08);
+
+    box-shadow:
+        0 0 0 35px
+        rgba(124, 58, 237, 0.025),
+
+        0 0 0 70px
+        rgba(124, 58, 237, 0.018);
+}
+
+
+/* =========================================================
+   ESTATÍSTICAS
+   ========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 12px;
+
+    margin-top: 12px;
+}
+
+.stat-card {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 17px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid var(--borda);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.035),
+            rgba(255, 255, 255, 0.01)
+        );
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.25);
+}
+
+.stat-icon {
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background:
+        rgba(124, 58, 237, 0.12);
+
+    color: #a78bfa;
+
+    font-size: 19px;
+}
+
+.stat-label {
+    color: #71717a;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    margin-top: 2px;
+
+    color: white;
+
+    font-size: 21px;
+
+    font-weight: 700;
+}
+
+.stat-unit {
+    color: #a1a1aa;
+
+    font-size: 12px;
+
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   BOTÕES SPEEDOMETER
+   ========================================================= */
+
+.ride-actions {
+    margin-top: 12px;
+}
+
+.ride-button {
+    width: 100%;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    color: white;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.ride-button i {
+    font-size: 24px;
+}
+
+
+/* INICIAR */
+
+.start-button {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #9333ea
+        );
+
+    box-shadow:
+        0 8px 28px
+        rgba(124, 58, 237, 0.35);
+}
+
+.start-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(124, 58, 237, 0.5);
+}
+
+
+/* PARAR */
+
+.stop-button {
+    background:
+        linear-gradient(
+            135deg,
+            #dc2626,
+            #ef4444
+        );
+
+    box-shadow:
+        0 8px 28px
+        rgba(220, 38, 38, 0.25);
+}
+
+.stop-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(220, 38, 38, 0.4);
+}
+
+
+/* =========================================================
+   INDEX
+   ========================================================= */
+
+.home-container {
+    width: 100%;
+
+    max-width: 680px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 0 20px 110px;
+}
+
+.home-header {
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    border-bottom:
+        1px solid var(--borda);
+}
+
+
+/* TÍTULO */
+
+.rides-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 30px;
+
+    margin-bottom: 18px;
+}
+
+.section-title {
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 700;
+}
+
+.section-subtitle {
+    margin-top: 4px;
+
+    color: #71717a;
+
+    font-size: 12px;
+}
+
+.ride-count {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+
+    color: #a78bfa;
+
+    background:
+        rgba(124, 58, 237, 0.12);
+
+    border:
+        1px solid
+        rgba(124, 58, 237, 0.18);
+}
+
+
+/* =========================================================
+   LISTA DE CORRIDAS
+   ========================================================= */
+
+#rideList {
+    padding: 0;
+
+    margin: 0;
+
+    list-style: none;
+}
+
+
+/* CARD */
+
+#rideList > li {
+    position: relative;
+
+    width: 100%;
+
+    min-height: 125px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 12px !important;
+
+    margin-bottom: 12px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.045),
+            rgba(255, 255, 255, 0.012)
+        ) !important;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.07) !important;
+
+    color: white;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0, 0, 0, 0.30);
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#rideList > li:hover {
+    transform:
+        translateY(-3px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(124, 58, 237, 0.10),
+            rgba(255, 255, 255, 0.02)
+        ) !important;
+
+    border-color:
+        rgba(124, 58, 237, 0.38) !important;
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, 0.4),
+
+        0 0 25px
+        rgba(124, 58, 237, 0.08);
+}
+
+
+/* =========================================================
+   MAPA PEQUENO
+   ========================================================= */
+
+#rideList > li > div:first-child {
+    width: 110px !important;
+
+    height: 100px !important;
+
+    min-width: 110px;
+
+    border-radius: 14px !important;
+
+    overflow: hidden;
+
+    background:
+        #111318 !important;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================================
+   INFORMAÇÕES
+   ========================================================= */
+
+#rideList > li > div:nth-child(2) {
+    min-width: 0;
+
+    padding: 3px 5px;
+}
+
+#rideList .text-primary {
+    color: #a78bfa !important;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+#rideList .h5 {
+    margin: 0 0 5px;
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 700;
+}
+
+#rideList > li > div:nth-child(2) > div {
+    color: #a1a1aa;
+
+    font-size: 12px;
+}
+
+#rideList .text-secondary {
+    color: #52525b !important;
+
+    font-size: 10px;
+}
+
+
+/* INDICADOR ROXO */
+
+#rideList > li::before {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 18px;
+
+    bottom: 18px;
+
+    width: 3px;
+
+    border-radius: 5px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #7c3aed,
+            #9333ea
+        );
+
+    opacity: 0;
+
+    transition:
+        opacity 0.2s ease;
+}
+
+#rideList > li:hover::before {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   ESTADO VAZIO
+   ========================================================= */
+
+.empty-state {
+    margin-top: 45px;
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    border:
+        1px solid
+        rgba(255, 255, 255, 0.07);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(124, 58, 237, 0.08),
+            transparent 65%
+        );
+}
+
+.empty-icon {
+    width: 70px;
+    height: 70px;
+
+    margin:
+        0 auto 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+
+    background:
+        rgba(124, 58, 237, 0.12);
+
+    color: #a78bfa;
+
+    font-size: 30px;
+}
+
+.empty-state h3 {
+    color: white;
+
+    font-size: 17px;
+
+    margin-bottom: 7px;
+}
+
+.empty-state p {
+    max-width: 300px;
+
+    margin: auto;
+
+    color: #71717a;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   BOTÃO NOVA CORRIDA
+   ========================================================= */
+
+.new-ride-button {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 22px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        calc(100% - 40px);
+
+    max-width: 640px;
+
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    border-radius: 14px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #9333ea
+        );
+
+    box-shadow:
+        0 10px 35px
+        rgba(124, 58, 237, 0.4);
+
+    transition:
+        0.2s ease;
+}
+
+.new-ride-button:hover {
+    color: white;
+
+    transform:
+        translateX(-50%)
+        translateY(-2px);
+
+    box-shadow:
+        0 14px 40px
+        rgba(124, 58, 237, 0.55);
+}
+
+.new-ride-button i {
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   DETAIL
+   ========================================================= */
+
+.detail-container {
+    width: 100%;
+
+    max-width: 680px;
+
+    min-height: 100vh;
+
+    margin: auto;
+
+    padding: 0 20px 25px;
+}
+
+.detail-header {
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom:
+        1px solid var(--borda);
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================================================
+   MAPA DETAIL
+   ========================================================= */
+
+.detail-map-section {
+    padding: 16px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.04),
+            rgba(255, 255, 255, 0.012)
+        );
+
+    border:
+        1px solid var(--borda);
+
+    box-shadow:
+        0 12px 35px
+        rgba(0, 0, 0, 0.35);
+}
+
+.detail-section-header {
+    margin-bottom: 14px;
+}
+
+.detail-section-title {
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+.detail-section-title i {
+    color: #a78bfa;
+
+    margin-right: 5px;
+}
+
+.detail-section-subtitle {
+    margin-top: 3px;
+
+    color: var(--texto-secundario);
+
+    font-size: 11px;
+}
+
+#mapDetail {
+    height: 320px;
+
+    width: 100%;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   DADOS DA CORRIDA
+   ========================================================= */
+
+.detail-data-section {
+    margin-top: 14px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.04),
+            rgba(255, 255, 255, 0.012)
+        );
+
+    border:
+        1px solid var(--borda);
+}
+
+.detail-data-section > .detail-section-title {
+    margin-bottom: 14px;
+}
+
+#data {
+    margin: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    box-shadow: none;
+}
+
+
+/* =========================================================
+   BOTÃO EXCLUIR
+   ========================================================= */
+
+.delete-ride-button {
+    width: 100%;
+
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 14px;
+
+    border-radius: 13px;
+
+    border:
+        1px solid
+        rgba(239, 68, 68, 0.25);
+
+    background:
+        rgba(239, 68, 68, 0.07);
+
+    color: #fca5a5;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    transition:
+        0.2s ease;
+}
+
+.delete-ride-button i {
+    font-size: 18px;
+}
+
+.delete-ride-button:hover {
+    color: white;
+
+    background:
+        rgba(239, 68, 68, 0.16);
+
+    border-color:
+        rgba(239, 68, 68, 0.45);
+}
+
+
+/* =========================================================
+   LEAFLET
+   ========================================================= */
+
+.leaflet-container {
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+    background: #111318;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30263d;
+
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #5b21b6;
+}
+
+
+/* =========================================================
+   SELEÇÃO DE TEXTO
+   ========================================================= */
+
+::selection {
+    background:
+        rgba(124, 58, 237, 0.4);
+
+    color: white;
+}
+
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+
+@media (max-width: 500px) {
+
+    .ride-container,
+    .home-container,
+    .detail-container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+
+    /* SPEEDOMETER */
+
+    .speed-card {
+        min-height: 340px;
+    }
+
+    #speed {
+        font-size: 110px;
+    }
+
+    .stats-grid {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-value {
+        font-size: 18px;
+    }
+
+
+    /* INDEX */
+
+    #rideList > li {
+        min-height: 115px;
+
+        gap: 10px;
+    }
+
+    #rideList > li > div:first-child {
+        width: 95px !important;
+
+        height: 90px !important;
+
+        min-width: 95px;
+    }
+
+    #rideList .h5 {
+        font-size: 16px;
+    }
+
+    .new-ride-button {
+        width:
+            calc(100% - 24px);
+
+        bottom: 12px;
+    }
+
+
+    /* DETAIL */
+
+    #mapDetail {
+        height: 270px;
+    }
+
+    .detail-map-section {
+        padding: 12px;
+    }
+
+    .detail-data-section {
+        padding: 15px;
+    }
+}
